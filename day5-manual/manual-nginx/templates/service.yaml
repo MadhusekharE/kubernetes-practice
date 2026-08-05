@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: manual-nginx
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: manual-nginx
+
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: 80
