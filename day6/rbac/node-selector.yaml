@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-selector
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: nginx-selector
+
+  template:
+
+    metadata:
+      labels:
+        app: nginx-selector
+
+    spec:
+
+      nodeSelector:
+        disktype: ssd
+
+      containers:
+
+      - name: nginx
+
+        image: nginx
+
+        ports:
+
+        - containerPort: 80
